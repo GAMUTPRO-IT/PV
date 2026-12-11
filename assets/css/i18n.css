@@ -1,0 +1,34 @@
+/* Language switching for the static copy (中 / EN).
+   Every text has a <x-zh> and an <x-en> version; images with text have data-only="zh" / "en". */
+html[data-lang="zh"] x-en,
+html[data-lang="en"] x-zh,
+html[data-lang="zh"] [data-only="en"],
+html[data-lang="en"] [data-only="zh"] { display: none !important; }
+
+/* English-mode font used by the live site. Place ValueSerifProRegular.ttf and
+   ValueSerifBold.ttf (licensed to Putuo Village) in assets/fonts/ to use it;
+   otherwise the site's own fallback, Vollkorn, is used. */
+@font-face { font-family: ValueSerifPro; src: url("../fonts/ValueSerifProRegular.ttf") format("truetype"); font-weight: normal; }
+@font-face { font-family: ValueSerifPro; src: url("../fonts/ValueSerifBold.ttf") format("truetype"); font-weight: bold; }
+
+/* Forms on this copy are visual only */
+.visual-note { display: none; margin-top: 15px; font-size: 13px; color: #AA0A1D; text-align: center; }
+.visual-note.show { display: block; }
+/* Donation form check (copy only) */
+.putuo-radio-group.is-invalid label { border: 1px solid #dc3545; }
+.field-error { display: none; color: #dc3545; font-size: 12px; margin-top: 4px; }
+.is-invalid ~ .field-error, .putuo-radio-group.is-invalid ~ .field-error { display: block; }
+
+/* Café photo strip: three equal photos (the live site's third photo is slightly larger) */
+@media (min-width: 576px) {
+  .cafe-gallery { flex-wrap: nowrap; gap: 3px; }
+  .cafe-gallery > .col-sm-4 { flex: 1 1 0; max-width: none; }
+  .cafe-gallery img { padding-right: 0 !important; width: 100%; }
+}
+@media (min-width: 768px) { .cafe-gallery { gap: 16px; } }
+
+/* Video preview shown when a page is opened straight from a file (YouTube needs a web address to play) */
+.yt-fallback { position: relative; display: block; width: 100%; background: #000 center / cover no-repeat; }
+.yt-fallback::before { content: ""; position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; background: #f00; border-radius: 12px; }
+.yt-fallback::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -11px 0 0 -7px; border-style: solid; border-width: 11px 0 11px 19px; border-color: transparent transparent transparent #fff; }
+.yt-fallback span { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; background: rgba(0,0,0,.6); color: #fff; font-size: 14px; }

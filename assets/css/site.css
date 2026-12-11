@@ -1,0 +1,302 @@
+/* ==========================================================
+   Putuo Village 普陀村 — site styles
+   Rules taken from the live site's stylesheet (style.min.css),
+   limited to the elements used on these pages, in the same order.
+   Bootstrap 4 is loaded AFTER this file, exactly like the original.
+   ========================================================== */
+
+#button{display:inline-block;background-color:rgb(51,51,51);width:50px;height:50px;text-align:center;border-radius:50%;position:fixed;top:80%;right:30px;transition:background-color .3s,opacity .5s,visibility .5s;opacity:0;visibility:hidden;z-index:1000}
+#button::after{content:"\f106";font-family:FontAwesome;font-weight:normal;font-style:normal;font-size:45px;line-height:45px;color:rgb(255,255,255)}
+#button:hover{cursor:pointer;background-color:rgb(51,51,51)}
+#button:active{background-color:rgb(85,85,85)}
+#button.show{opacity:.6;visibility:visible}
+.ai-preloader{display:none}
+.navbar-brand img{padding-top:10px;padding-bottom:10px;max-width:100px;margin-top:0}
+@media (max-width:1199px){.navbar-brand img{padding:0}}
+
+/* ---------- Mobile full-screen menu ---------- */
+.fullscreen-menu{position:fixed;top:0;left:-100%;width:100%;height:100%;background:rgb(255,255,255);z-index:-1;padding:65px 20px 10px;overflow-y:scroll;transition:.3s}
+.fullscreen-menu.activated{left:0;z-index:1029}
+.fullscreen-menu a,.fullscreen-menu p{font-weight:bold;color:rgb(92,21,21)}
+.fullscreen-menu .menu-footer{text-align:center;bottom:80px;left:0;width:100%}
+@media (max-width:500px){.fullscreen-menu .menu-footer p{font-size:11px}}
+.fullscreen-menu .mobile-navlist{list-style:none;padding:0}
+.fullscreen-menu .mobile-navlist li{text-align:center;width:32%;display:inline-block;margin-bottom:0}
+.fullscreen-menu .mobile-navlist li img{max-height:50px}
+.menu-toggler{outline:none;border:none;background:rgb(255,255,255);margin-top:10px;padding-top:5px;padding-bottom:8px;border-radius:7px}
+#nav-icon1{width:25px;height:25px;position:relative;margin:0 auto;top:6px;transform:rotate(0deg);transition:.5s ease-in-out;cursor:pointer}
+#nav-icon1 span{display:block;position:absolute;height:3px;width:100%;background:rgb(50,50,50);border-radius:9px;opacity:1;left:0;transform:rotate(0deg);transition:.25s ease-in-out}
+#nav-icon1 span:nth-child(1){top:0}
+#nav-icon1 span:nth-child(2){top:8px}
+#nav-icon1 span:nth-child(3){top:16px}
+.open #nav-icon1{top:4px}
+.open #nav-icon1 span:nth-child(1){top:11px;transform:rotate(135deg)}
+.open #nav-icon1 span:nth-child(2){opacity:0;left:-60px}
+.open #nav-icon1 span:nth-child(3){top:8px;transform:rotate(-135deg)}
+
+/* ---------- Header ---------- */
+.fixed-top{transform:translateY(40px);transition:transform .3s;top:-40px !important}
+.putuo-navbar{max-height:75px}
+.putuo-navbar #nav-icon1 span{height:2px}
+.putuo-navbar #nav-icon1 span:nth-child(2){top:6px}
+.putuo-navbar #nav-icon1 span:nth-child(3){top:12px}
+.putuo-navbar,.putuo-desktop-navbar{background:rgb(255,209,106)}
+.putuo-navbar.putigang,.putuo-desktop-navbar.putigang{background:rgb(255,209,106)}
+.putuo-navbar.bambooforest,.putuo-desktop-navbar.bambooforest{background:rgb(220,253,211)}
+.putuo-desktop-navbar{min-height:146px;box-shadow:rgba(0,0,0,.85) 1px -15px 34px -10px;position:relative;z-index:10;top:0}
+.putuo-desktop-navbar.navbar{padding-top:5px !important}
+.putuo-desktop-navbar a{transition:.3s;color:rgb(92,21,21) !important}
+.putuo-desktop-navbar a:hover{color:rgb(92,21,21) !important;font-weight:bold}
+.putuo-desktop-navbar .upper-nav-list{margin:0}
+.putuo-desktop-navbar .upper-nav-list li a{width:100%;height:100%;border-top-left-radius:15px;border-top-right-radius:15px;font-weight:bold;color:rgb(92,21,21);opacity:.6;transition:.3s}
+.putuo-desktop-navbar .upper-nav-list li a:hover,.putuo-desktop-navbar .upper-nav-list li a.active{background:rgb(255,255,255);opacity:1}
+.putuo-desktop-navbar .lower-nav-list{position:absolute;top:74px;left:15px;margin:-2px 0 0;height:65px;overflow:hidden;opacity:0;z-index:-1;transition:.8s;border-top-right-radius:15px;border-bottom-right-radius:15px;border-bottom-left-radius:15px}
+.putuo-desktop-navbar .lower-nav-list li a{width:100%;height:100%;transition:.3s;font-weight:bold;color:rgb(0,0,0) !important}
+.putuo-desktop-navbar .lower-nav-list li a:hover{color:rgb(92,21,21)}
+.putuo-desktop-navbar .lower-nav-list p{margin-bottom:0}
+.putuo-desktop-navbar .lower-nav-list.active{opacity:1;z-index:2;background:rgb(255,255,255)}
+.putuo-desktop-navbar .upper-nav-list,.putuo-desktop-navbar .lower-nav-list{list-style:none;width:100%;display:inline-block;padding:0}
+.putuo-desktop-navbar .upper-nav-list li,.putuo-desktop-navbar .lower-nav-list li{display:inline-block;float:left;text-align:center}
+.putuo-desktop-navbar .upper-nav-list li a,.putuo-desktop-navbar .lower-nav-list li a{padding-top:5px;display:inline-block}
+.putuo-desktop-navbar .upper-nav-list li a img,.putuo-desktop-navbar .lower-nav-list li a img{width:35px;height:35px;object-fit:contain}
+.putuo-desktop-navbar .upper-nav-list li{width:75px;margin-right:20px}
+.putuo-desktop-navbar .lower-nav-list li{width:16.6667%}
+.putuo-desktop-navbar .putuo-logo{position:absolute;top:42%;max-width:80%}
+.putuo-logo.putigang{background:rgb(255,209,106)}
+.putuo-logo.bambooforest{background:rgb(220,253,211)}
+footer.putigang .copyright{background:rgb(255,209,106)}
+footer.bambooforest .copyright{background:rgb(220,253,211)}
+.navbar .container,.navbar .container-fluid,.navbar .container-sm,.navbar .container-md,.navbar .container-lg,.navbar .container-xl{display:block !important}
+.notice-marquee{background:rgb(147,228,237);padding:15px;margin-bottom:-8px;font-size:16px;color:rgb(92,21,21)}
+@media (max-width:800px){.notice-marquee{top:52px}}
+@media (max-width:1199px){.notice-marquee{margin-top:46px;margin-bottom:-82px;top:75px}}
+.account{position:absolute;right:0;list-style:none;padding:0}
+.account li{display:inline-block;float:left;text-align:center;margin-right:10px}
+.account li img{width:30px;height:30px;object-fit:contain}
+
+/* ---------- Carousels, products ---------- */
+.slick-prev{left:20px}
+.slick-next{right:20px}
+.slick-next::before,.slick-prev::before{font-size:30px}
+.discounted-price{margin-bottom:-10px;margin-right:5px;font-size:13px;float:left;display:inline-block !important}
+.product-modal-input{max-width:350px;margin-left:auto;margin-top:18px}
+.product-modal .modal-product-price{background:rgb(237,139,53);color:rgb(255,255,255);display:inline;padding:5px 15px;border-radius:5px}
+.product-modal .desc{padding-bottom:50px}
+.product-modal .add-to-cart{position:absolute;right:5px;bottom:0;top:unset;padding:7px 10px}
+.quantity-input-container.cart-items-quantity-container{position:relative;width:100px;border:1px solid rgb(0,0,0);bottom:-10px;top:unset !important}
+@media (max-width:400px){.quantity-input-container.cart-items-quantity-container{bottom:0}}
+.quantity-input-container.cart-items-quantity-container .quantity-ctrl-btn{position:absolute;background:rgb(224,226,219);color:rgb(35,31,32);font-weight:bold;padding:5px 9px;border:1px solid rgb(35,31,32);border-radius:5px}
+.quantity-input-container.cart-items-quantity-container .quantity-ctrl-btn.increase{right:0}
+.quantity-input-container.cart-items-quantity-container .quantity-ctrl-btn.decrease{left:0}
+@media (max-width:375px){.quantity-input-container.cart-items-quantity-container .quantity-ctrl-btn{padding:8px 10px}}
+.quantity-input-container.cart-items-quantity-container input{border-radius:0;padding:0;background:rgb(255,255,255);color:rgb(0,0,0);text-align:center;max-width:100% !important;height:30px !important}
+.putigang footer .copyright{background:rgb(255,209,106)}
+
+/* ---------- Base typography (Chinese mode) ---------- */
+body{font-family:PingFang;letter-spacing:.07em;background-color:rgb(255,255,255) !important}
+h1,h2,h3,h4,h5{font-weight:bold !important;font-family:PingFang}
+@media (max-width:374px){h2{font-size:1.55rem !important}}
+.bold,b,.b{font-weight:bold !important}
+a,p,li{font-size:15px;line-height:1.2;font-family:PingFang;transition:.3s;text-decoration:none !important}
+@media (max-width:500px){a,p,li{font-size:15px}}
+@media (max-width:375px){a,p,li{font-size:10px}}
+.padding-desc{padding:20px}
+@media (min-width:1200px){.padding-desc{padding:0 30px}}
+@media (min-width:992px){.banner-desc{max-width:400px !important}}
+@media (min-width:1600px){.container-fluid{max-width:1400px}}
+.table td,.table th,td,th{font-size:15px}
+a{color:rgb(255,209,106);position:relative;top:0;transition:.3s}
+select.form-control{height:32px;border-radius:0;font-size:15px;appearance:none;background:url("data:image/svg+xml;utf8,<svg fill='black' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>") 99% 5px no-repeat rgb(255,255,255)}
+.price_color{color:rgb(160,35,57) !important}
+a{transition:.3s}
+a:hover{color:rgb(0,0,0)}
+.pd-10{padding:10px}
+.bg-white{background:rgb(255,255,255)}
+.bg-grey{background:rgb(230,225,224)}
+.bg-green{background:rgb(235,238,232)}
+.bg-beige{background:rgb(230,232,224)}
+.bg-theme-yellow{background:rgb(246,235,226)}
+.bg-warm-grey{background:rgb(243,229,219)}
+.bg-theme-maroon{background:rgb(92,21,21)}
+.bg-theme-maroon h1,.bg-theme-maroon h2,.bg-theme-maroon h3,.bg-theme-maroon h4,.bg-theme-maroon h5,.bg-theme-maroon p,.bg-theme-maroon a{color:rgb(255,255,255)}
+.bg-theme-green{background:rgb(0,126,72)}
+.bg-theme-green h1,.bg-theme-green h2,.bg-theme-green h3,.bg-theme-green h4,.bg-theme-green h5,.bg-theme-green p,.bg-theme-green a{color:rgb(255,255,255)}
+.bg-theme-lightgreen{background:rgb(235,249,230)}
+#contribution h3{color:rgb(92,21,21)}
+.product-img{width:100%;object-fit:cover;height:215px !important}
+@media (max-width:500px){.product-img{height:150px !important}}
+@media (max-width:375px){.product-img{height:110px !important}}
+
+/* ---------- Reviews ---------- */
+.star-rating{font-size:0;unicode-bidi:bidi-override;direction:rtl;text-align:left}
+.star-rating .star{font-size:30px;color:gold;display:inline-block}
+.slick-slide{margin-right:5px}
+.review-box{position:relative;overflow:hidden;margin-bottom:15px}
+.review-box .review-desc-container{opacity:1;width:100%;z-index:2;padding:20px 30px;background:rgba(255,255,255,.61);font-size:13px;text-align:center;border-radius:0;border:1px solid rgb(160,35,57);height:400px;transition:.4s}
+.review-box .desc-box{padding-top:10px;height:65%;overflow-x:scroll}
+.review-box:hover .review-desc-container{opacity:1}
+.box-carousel-container{width:300px;margin-right:10px}
+.slick-prev::before,.slick-next::before{color:rgb(120,9,9)}
+
+/* ---------- Image popups ---------- */
+.aboutus-modal-gallery .modal-header{position:absolute;z-index:99;right:0}
+.aboutus-modal-gallery .modal-body{padding:0}
+.aboutus-modal-gallery .img-large-container{position:relative}
+.aboutus-modal-gallery .img-large-container img{width:100%;object-fit:cover}
+.aboutus-modal-gallery .img-large-container .desc{position:absolute;width:100%;background:rgba(255,255,255,.8);left:0;bottom:20px;padding:20px;font-size:23px}
+@media (max-width:425px){.aboutus-modal-gallery .img-large-container .desc{font-size:18px}}
+
+/* ---------- Page wrappers ---------- */
+.content,.content-wrapper{padding-bottom:10px;min-height:91vh}
+@media (min-width:1000px){.content,.content-wrapper{padding-top:0}}
+@media (max-width:1199px){.content,.content-wrapper{margin-top:140px}}
+@media (min-width:1440px){.content,.content-wrapper{min-height:1050px}}
+@media (max-width:1199px){.content-v2,.content-wrapper{margin-top:78px}}
+@media (min-width:576px){.main-banner{margin-bottom:-30px}}
+@media (max-width:1199px){.content-wrapper{margin-top:-61px !important}}
+.wrapper{margin-top:-10px}
+@media (max-width:1199px){.wrapper{margin-top:28px}}
+@media (min-width:1200px){.wrapper{margin-top:146px}}
+
+/* ---------- Buttons ---------- */
+.btn-theme{background:rgb(92,21,21);transition:.3s;padding:10px 20px;font-size:12px;color:rgb(255,255,255) !important;border:2px solid rgb(92,21,21) !important;border-radius:10px !important}
+.btn-theme:hover{background:rgb(255,255,255) !important;color:rgb(92,21,21) !important}
+@media (max-width:1250px){.btn-theme{font-size:11px}}
+@media (max-width:500px){.btn-theme{padding:5px 10px}}
+.bambooforest .btn-theme{border-color:rgb(0,126,72) !important;background:rgb(0,126,72) !important}
+
+/* ---------- Mobile top bar ---------- */
+.putuo-navbar{padding-top:10px !important;padding-bottom:10px !important}
+.putuo-navbar .nav-list{display:block;width:100%}
+.putuo-navbar .nav-list li{display:inline-block;float:right;width:30%;text-align:center}
+.putuo-navbar .nav-list li a{color:rgb(50,50,50)}
+
+/* ---------- Footer ---------- */
+footer{background-color:rgb(204,243,255);padding:30px 0}
+footer a,footer p{color:rgb(92,21,21)}
+footer .followus p{display:inline-block;float:right;font-weight:bold;margin-top:5px;margin-right:10px;margin-bottom:0}
+footer .followus ul{display:inline-block;float:right;margin-bottom:0}
+footer .followus ul{list-style:none;padding:0}
+footer .followus li{display:inline-block;float:left;width:30px;margin-right:10px}
+footer ul.nav-list{list-style:none;border-bottom:2px solid rgb(92,21,21);display:inline-block;padding:0;width:100%}
+footer ul.nav-list li{display:inline-block;float:left;width:12.8571%;padding:10px 0;margin-right:10px}
+@media (max-width:425px){footer ul.nav-list li{width:30%}}
+@media (max-width:375px){footer ul.nav-list li{width:45%}}
+footer table.phone-email td{width:300px}
+footer table.phone-email td:first-child{width:200px}
+@media (max-width:500px){footer table.phone-email td{width:100%}}
+footer .copyright{background:rgb(255,209,106);padding:35px 0;margin-top:-55px;position:relative}
+@media (max-width:850px){footer .copyright{padding:35px 0 70px}}
+@media (max-width:768px){footer .copyright{margin-top:-35px}}
+@media (max-width:425px){footer .copyright{margin-top:-20px;font-size:11px}}
+footer .copyright .contact-btn-list{padding:0;position:fixed;bottom:2%;right:0;list-style:none}
+footer .copyright .contact-btn-list li{display:inline-block;float:left;margin-right:10px}
+footer .copyright .contact-btn-list img{width:50px;height:50px}
+@media (max-width:850px){footer .copyright .contact-btn-list img{width:30px;height:30px}}
+
+/* ---------- Cards ---------- */
+.product-title-container{height:110px}
+.latest-news-card{position:relative}
+.latest-news-card a{position:unset}
+.card-desc{height:75px}
+.desc-container{margin-top:25px;margin-bottom:10px;height:55px}
+@keyframes zoomEffect{0%{transform:scale(1,1)}50%{transform:scale(1.2,1.2)}100%{transform:scale(1,1)}}
+.zooming-effect{display:inline-block;animation:1s ease 0s infinite normal none running zoomEffect;margin-left:20px}
+
+/* ---------- English mode ---------- */
+.lang-eng{font-size:1rem;letter-spacing:.2px;font-family:ValueSerifPro,Vollkorn,"Times New Roman",Times,serif !important}
+.lang-eng *{font-family:ValueSerifPro,Vollkorn,"Times New Roman",Times,serif !important}
+.lang-eng a,.lang-eng p,.lang-eng li,.lang-eng td,.lang-eng th,.lang-eng span{font-size:15px;line-height:1;font-family:ValueSerifPro,Vollkorn,"Times New Roman",Times,serif !important}
+.lang-eng .putuo-desktop-navbar .upper-nav-list li{width:150px;height:80px}
+.lang-eng .putuo-desktop-navbar .lower-nav-list{width:100%;height:72px}
+.lang-eng .desc-container{height:120px}
+.lang-eng .putuo-desktop-navbar .lower-nav-list{top:80px}
+.lang-eng .putuo-desktop-navbar .lower-nav-list li{margin-left:0 !important}
+.lang-eng .putuo-desktop-navbar{min-height:160px}
+.lang-eng .quantity-input-container.cart-items-quantity-container .quantity-ctrl-btn{position:absolute;background:rgb(224,226,219);color:rgb(35,31,32);font-weight:bold;padding:7px 9px;border:1px solid rgb(35,31,32);border-radius:5px}
+.lang-eng .notice-marquee{background:rgb(147,228,237);padding:15px;margin-bottom:-8px;font-size:16px;color:rgb(92,21,21)}
+@media (max-width:800px){.lang-eng .notice-marquee{top:52px}}
+@media (max-width:1199px){.lang-eng .notice-marquee{margin-top:46px;margin-bottom:-83px;top:75px}}
+@media (max-width:2800px){.lang-eng .notice-marquee{margin-top:14px}}
+.carousel-inner{margin-top:10px}
+
+/* ---------- Welcome page ---------- */
+.no-margin-top{margin-top:0 !important}
+.entrance-large-logo{margin-bottom:-150px;position:relative;z-index:99}
+@media (max-width:991px){.entrance-large-logo{margin-bottom:-80px}}
+.btn-banner-container{position:relative;display:flex;overflow:hidden;margin-bottom:15px;width:100% !important;height:40vh !important}
+.btn-banner-container img{object-fit:cover;transition:.3s;object-position:0 70%;width:100% !important}
+@media (min-width:1920px){.btn-banner-container img{object-position:0 60%}}
+.btn-banner-container:hover img{transform:scale(1.1)}
+@media (max-width:575px){.btn-banner-container h1{font-size:20px}}
+.title-container{position:absolute;bottom:8%;left:8%}
+.title-container h1,.title-container h3{color:rgb(255,255,255)}
+
+/* ---------- About pages ---------- */
+.gallery-thumbnail{position:relative}
+.gallery-thumbnail p{position:absolute;left:40px;bottom:30px;color:rgb(255,255,255)}
+@media (max-width:1000px){.aboutus{margin-top:78px !important}}
+@media (max-width:1199px){.aboutus{margin-top:85px !important}}
+@media (min-width:992px){.aboutus .decoration{margin-top:-60px}}
+.aboutus-modal-gallery .btn-navi-modal{font-size:38px;color:rgb(255,255,255);position:absolute;top:41%;z-index:10;padding:15px;opacity:.7}
+.aboutus-modal-gallery .btn-navi-modal.next{right:-65px}
+.aboutus-modal-gallery .btn-navi-modal.prev{left:-65px}
+.aboutus-modal-gallery .btn-navi-modal:hover{cursor:pointer;opacity:1}
+@media (max-width:425px){.aboutus-modal-gallery .btn-navi-modal{background:rgb(0,0,0);font-size:20px;top:44%;padding:7px}}
+@media (max-width:425px){.aboutus-modal-gallery .btn-navi-modal.next{right:0}}
+@media (max-width:425px){.aboutus-modal-gallery .btn-navi-modal.prev{left:0}}
+@media (max-width:375px){.aboutus-modal-gallery .btn-navi-modal{padding:7px;font-size:18px}}
+.aboutus-modal-gallery .img-large-container .desc span{font-size:50%}
+
+/* ---------- Latest events ---------- */
+.latest-news-card .countdown-days{position:absolute;top:0;right:15px;width:65px;padding:10px 0;text-align:center;background:rgb(208,207,202);color:rgb(92,21,21)}
+.page-banner{max-height:400px;width:100%;object-fit:cover}
+.page-title{position:absolute;bottom:30px;left:20px}
+.page-banner-deco{margin-top:-125px;right:0}
+@media (max-width:576px){.page-banner-deco{margin-top:-40px;margin-bottom:20px}}
+
+/* ---------- Café ---------- */
+@media (min-width:576px){.pr-md-3{padding-right:3px}}
+
+/* ---------- Village exploration ---------- */
+.intro-video{height:510px}
+@media (max-width:500px){.intro-video{height:200px}}
+
+/* ---------- Login / Sign up ---------- */
+.col-form-label{font-size:15px !important}
+.page-minheight{min-height:600px}
+.account-form{display:table;height:80%;width:100%}
+.account-form .form-group .form-control{border:none;border-radius:0;padding:25px}
+.account-form .form-anchor{color:rgb(0,0,0) !important}
+.account-form .form-submit-btn{padding:15px;min-width:150px;font-size:16px;border-radius:5px;background:rgb(170,10,29);border:none;outline:none;position:relative;top:0;color:rgb(255,255,255);transition:.3s}
+.account-form .form-submit-btn:hover{opacity:.8;top:-5px;box-shadow:rgb(0,0,0) 2px 4px 18px -9px}
+.account-form .btn-account{font-weight:bold;font-size:100%;color:rgb(0,0,0)}
+.account-form .btn-account.active{font-size:140%}
+.account-form{margin-top:40px}
+.account-form .form-container{background:rgb(255,240,211);padding:35px}
+.form-group textarea,.form-group input{border-radius:0;font-size:16px}
+.form-container{padding-left:25px;padding-right:25px}
+.checkcheck{width:30px;height:22px;margin-top:8px}
+.signup-side-text{position:absolute;right:0;top:65%}
+@media (max-width:600px){.signup-side-text{top:72%}}
+
+/* ---------- Contributions (donation form) ---------- */
+.text-maroon{color:rgb(92,21,21) !important}
+.donation-form .section-title{position:absolute;top:0;right:-30px;background:rgb(92,21,21);color:rgb(255,255,255);padding:2px 5px}
+.donation-form .form-container{border-right:1px solid rgb(92,21,21);position:relative;padding:20px}
+.donation-form input,.donation-form select{background:rgb(230,232,224);color:rgb(108,108,108);border-radius:0;padding:5px 10px}
+.donation-form .bg-beige input,.donation-form .bg-beige select{background:rgb(255,255,255);color:rgb(0,0,0);border-radius:0;padding:5px 10px}
+.putuo-radio-group .putuo-radio{padding-left:0;position:relative}
+.putuo-radio-group input{position:absolute;top:10px;left:25px}
+.putuo-radio-group label{padding:10px 30px;width:100%;transition:.3s}
+.putuo-radio-group input:checked + label{border:1px solid rgb(0,0,0);background:rgb(255,255,255)}
+.donation-form.bambooforest .section-title{background:rgb(0,126,72)}
+.donation-form.bambooforest .form-container{border-right:1px solid rgb(0,126,72)}
+
+/* ---------- Password reset ---------- */
+.text-red{color:rgb(255,209,106) !important}
+@media (min-width:1024px){.width-limit-container{max-width:1000px !important}}
+.profile-container{min-height:450px}
+.page-header,.sub-header{padding-top:0;margin-top:-10px}
+.page-header,.sub-header{border:none !important}
+.text-green{color:rgb(0,126,72) !important}

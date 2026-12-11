@@ -1,0 +1,19 @@
+/* The live site's Bootstrap build (bundled with its shop system) differs from stock
+   Bootstrap 4.6 in these rules. Loaded right after Bootstrap, like the original. */
+body{background-color:rgb(233,236,239)}
+h1,.h1{font-size:2.125rem}
+h2,.h2{font-size:1.75rem}
+h3,.h3{font-size:1.25rem}
+h4,.h4{font-size:1.125rem}
+h5,.h5{font-size:1rem}
+h6,.h6{font-size:1rem}
+form::after{display:block;clear:both;content:""}
+.carousel{margin-bottom:2rem}
+.carousel-indicators{inset:auto auto -20px 0;width:100%;text-align:center}
+.carousel-indicators li{display:inline-block;zoom:1;float:none;background-color:rgba(0,0,0,.5);cursor:pointer;text-align:center}
+.carousel-indicators .active{background-color:rgb(0,0,0)}
+.carousel-inner > .carousel-item > img,.carousel-inner > .carousel-item > a > img{margin:0 auto}
+.price_color{display:block;color:rgb(40,167,69);font-weight:bold}
+.star-rating{color:rgb(206,212,218)}
+.page-header,.sub-header{border-bottom:1px solid rgb(233,236,239);margin-bottom:.625rem}
+.form-check-input[disabled] ~ .form-check-label,.form-check-input:disabled ~ .form-check-label{color:rgb(108,117,125)}
